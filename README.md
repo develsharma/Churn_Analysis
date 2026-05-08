@@ -1,13 +1,13 @@
 # Customer Churn Analysis & Retention Dashboard
 **PostgreSQL · Power BI · DAX**
 
-> End-to-end churn analytics project — from raw customer data to an interactive retention dashboard with actionable business recommendations and quantified financial impact.
+> End-to-end churn analytics project from raw customer data to an interactive retention dashboard with actionable business recommendations and quantified financial impact.
 
 ---
 
 ## Project Overview
 
-Customer churn is one of the highest-cost problems in subscription businesses. This project analyzes **7,043 telecom customers** to uncover *why* customers leave, *who* is most at risk, and *what* levers drive retention — translating SQL-driven insights into a business-ready Power BI dashboard with prioritized retention recommendations.
+Customer churn is one of the highest-cost problems in subscription businesses. This project analyzes **7,043 telecom customers** to uncover *why* customers leave, *who* is most at risk, and *what* levers drive retention translating SQL-driven insights into a business-ready Power BI dashboard with prioritized retention recommendations.
 
 **Key questions answered:**
 - What is the overall churn rate, and how does it vary by contract type?
@@ -62,7 +62,7 @@ Implements a **staging → production** pattern used in real-world data pipeline
 
 | Stage | Description |
 |---|---|
-| **Extract** | Creates a TEXT-typed staging table and loads raw CSV — safe landing zone that never fails on dirty data |
+| **Extract** | Creates a TEXT-typed staging table and loads raw CSV safe landing zone that never fails on dirty data |
 | **Transform** | Validates numeric columns with regex, detects blank/whitespace values, standardizes NULLs |
 | **Load** | Casts all columns to proper types and inserts into the typed production table with final validation |
 
@@ -72,7 +72,7 @@ Structured in 7 sequential queries using a **multi-CTE architecture** — each q
 
 ### Techniques Used
 - **Multi-layer CTEs** — separating segmentation, aggregation, and ratio calculation into distinct logical layers
-- **Window Functions** — `PERCENT_RANK()` for spend percentile scoring, `RANK() OVER (PARTITION BY ...)` for within-segment ranking, `AVG() OVER ()` for row-level comparison against aggregates
+- **Window Functions** — `PERCENT_RANK()` for spend percentile scoring, `RANK() OVER (PARTITION BY)` for within-segment ranking, `AVG() OVER ()` for row-level comparison against aggregates
 - **Filtered Aggregation** — `COUNT(*) FILTER (WHERE churn = 'Yes')` for clean conditional counts
 - **CROSS JOIN for totals** — avoids subquery repetition when computing percentage shares
 - **UNION ALL** — consolidates multi-feature churn rate analysis into a single result set
@@ -137,12 +137,12 @@ Annual Revenue Saved = [Monthly Revenue Saved] * 12
 |---|---|
 | **Overall Churn Rate** | 26.54% — 1,869 customers lost per month |
 | **Monthly Revenue Lost** | $139,130 recurring every month |
-| **Contract effect** | Month-to-month: 42.71% churn vs two-year: 2.83% — **15x difference** |
-| **Tenure effect** | 0-12 months: 47.44% churn vs 49+ months: 9.51% — **5x difference** |
-| **Spend paradox** | High ($60-90) churns at 33.74% vs Premium ($90+) at 32.86% — value perception gap |
-| **Payment method** | Electronic check: 45.29% vs credit card auto-pay: 15.24% — **3x difference** |
-| **Retention drivers** | Tech Support reduces churn from 41.64% to 15.17% — nearly 3x improvement |
-| **Fiber optic risk** | Fiber optic churn at 41.89% vs DSL 18.96% — premium service dissatisfaction |
+| **Contract effect** | Month-to-month: 42.71% churn vs two-year: 2.83% **15x difference** |
+| **Tenure effect** | 0-12 months: 47.44% churn vs 49+ months: 9.51% **5x difference** |
+| **Spend paradox** | High ($60-90) churns at 33.74% vs Premium ($90+) at 32.86% value perception gap |
+| **Payment method** | Electronic check: 45.29% vs credit card auto-pay: 15.24% **3x difference** |
+| **Retention drivers** | Tech Support reduces churn from 41.64% to 15.17% nearly 3x improvement |
+| **Fiber optic risk** | Fiber optic churn at 41.89% vs DSL 18.96% premium service dissatisfaction |
 
 ---
 
@@ -151,7 +151,7 @@ Annual Revenue Saved = [Monthly Revenue Saved] * 12
 The dashboard is organized across **5 report pages**:
 
 **Page 1 — Executive Summary**
-KPI cards: Churn Rate %, Churned Customers, Monthly Revenue Lost, Average Revenue Per User. Churn by contract type and churn by tenure segment — the two strongest predictors at a glance.
+KPI cards: Churn Rate %, Churned Customers, Monthly Revenue Lost, Average Revenue Per User. Churn by contract type and churn by tenure segment the two strongest predictors at a glance.
 
 **Page 2 — Segment Analysis**
 Churn rate by spend segment, internet service type and payment method. Reveals fiber optic and electronic check customers as disproportionately high risk.
@@ -204,13 +204,13 @@ CREATE DATABASE churn_analysis;
 Based on the analysis, three retention strategies with the strongest evidence:
 
 **1. Retention Through Contract Commitment**
-Month-to-month customers churn at 42.71% vs 2.83% for two-year contracts. Target customers in their first 12 months with discounted annual plan upgrade incentives — the 0-12 month window is critical, with nearly half of new customers churning before completing their first year.
+Month-to-month customers churn at 42.71% vs 2.83% for two-year contracts. Target customers in their first 12 months with discounted annual plan upgrade incentives the 0-12 month window is critical, with nearly half of new customers churning before completing their first year.
 
 **2. Service Bundling as Retention Tool**
-Customers without Tech Support churn at 41.64% vs 15.17% with it. Customers without Online Security churn at 41.77% vs 14.61% with it. Offering a discounted bundle at onboarding — priority for fiber optic customers — addresses both retention and revenue simultaneously.
+Customers without Tech Support churn at 41.64% vs 15.17% with it. Customers without Online Security churn at 41.77% vs 14.61% with it. Offering a discounted bundle at onboarding priority for fiber optic customers — addresses both retention and revenue simultaneously.
 
 **3. Payment Method Migration Strategy**
-Electronic check customers churn at 45.29% vs 15-19% for automatic payment methods. Incentivize migration to credit card or bank transfer auto-pay with a small monthly discount — reduces payment friction and increases passive commitment.
+Electronic check customers churn at 45.29% vs 15-19% for automatic payment methods. Incentivize migration to credit card or bank transfer auto-pay with a small monthly discount reduces payment friction and increases passive commitment.
 
 ---
 
@@ -229,6 +229,6 @@ A 5% reduction in month-to-month churn rate:
 
 ## About
 
-**Devel Sharma** — Data Analyst | PostgreSQL · Power BI · Amazon Redshift  
+**Devel Sharma** Business Analyst | PostgreSQL · Power BI · Amazon Redshift  
 Ontario, Canada  
-[LinkedIn](https://linkedin.com/in/devdevel) · [GitHub](https://github.com/DevelSharma)
+[LinkedIn](https://linkedin.com/in/develsharma) · [GitHub](https://github.com/DevelSharma)
